@@ -23,9 +23,9 @@ function formatNumber(num) {
 
 const SUPPORT_CAPABILITIES = [
   'End-to-end hardware and software diagnostics',
+  'Custom PC building, component selection, and thermal tuning',
   'Structured incident reporting and root-cause escalation',
-  'Helpdesk coordination and SLA tracking',
-  'Client operations and workflow automation',
+  'Helpdesk coordination and client operations',
 ];
 
 const TECH_STACK = [
@@ -34,8 +34,8 @@ const TECH_STACK = [
     tools: 'Kotlin, Java, Jetpack Compose, Play Console, Mobile Game Prototyping',
   },
   {
-    area: 'PC Hardware & Automation',
-    tools: 'Windows Telemetry, Thermal Tooling, Node.js Scripting, Local Networking',
+    area: 'PC Hardware & Systems',
+    tools: 'Custom PC Assembly, Component Diagnostics, Windows Telemetry, Node.js Scripting',
   },
   {
     area: 'Web & Deployment',
@@ -152,11 +152,12 @@ export default function App() {
                 Saiesh Devidas
               </h1>
               <p className="mt-4 text-lg text-zinc-300 sm:text-xl">
-                Android App &amp; Game Developer. Technical Support Specialist.
+                Android App &amp; Game Developer. Technical Support Executive. Goa, India.
               </p>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400">
-                I build and ship Android applications on Google Play under Nitro Gaming, alongside
-                hands-on technical support, system diagnostics, and workflow automation.
+                I build and ship Android applications on Google Play under Nitro Gaming, work as a
+                Technical Support Executive at Cranberry Analytics Pvt. Ltd., and spend my time
+                building custom PCs and exploring mobile and desktop systems.
               </p>
             </div>
 
@@ -331,17 +332,40 @@ export default function App() {
               </div>
             </div>
 
-            {/* Experience & Technical Stack */}
+            {/* Experience, Education & Technical Stack */}
             <div
               id="experience"
               className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/[0.08] px-5 py-12 sm:px-8 sm:py-14 lg:px-12"
             >
               <h2 className="text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
-                Experience &amp; Technical Stack
+                Experience &amp; Education
               </h2>
-              <p className="mt-1 text-sm text-zinc-400">
-                Technical Support &amp; Customer Service Specialist
-              </p>
+
+              <div className="mt-6 divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 py-4">
+                  <div>
+                    <div className="text-sm font-medium text-zinc-100">
+                      Technical Support Executive
+                    </div>
+                    <div className="text-sm text-zinc-400">
+                      Cranberry Analytics Pvt. Ltd.
+                    </div>
+                  </div>
+                  <span className="text-xs font-mono text-zinc-500">Oct 2023 – Present</span>
+                </div>
+
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 py-4">
+                  <div>
+                    <div className="text-sm font-medium text-zinc-100">
+                      Bachelor of Computer Applications (BCA)
+                    </div>
+                    <div className="text-sm text-zinc-400">
+                      Shree Damodar College of Commerce &amp; Economics, Goa University
+                    </div>
+                  </div>
+                  <span className="text-xs font-mono text-zinc-500">2022</span>
+                </div>
+              </div>
 
               <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {SUPPORT_CAPABILITIES.map((item) => (
