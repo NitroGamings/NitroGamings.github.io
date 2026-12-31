@@ -1,24 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  /* Surface & Depth Tokens */
-  --bg-canvas: #09090b;
-  --glass-surface: rgba(255, 255, 255, 0.04);
-  --glass-surface-hover: rgba(255, 255, 255, 0.07);
-  --glass-nav: rgba(9, 9, 11, 0.76);
-  --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  --bg-canvas: #070709;
+  --glass-surface: rgba(255, 255, 255, 0.045);
+  --glass-surface-hover: rgba(255, 255, 255, 0.08);
+  --glass-nav: rgba(12, 12, 16, 0.78);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.18);
 
-  /* Ambient Accent Tokens (1 primary + 1 secondary) */
   --accent-primary: #10b981;
   --accent-secondary: #38bdf8;
 
-  /* Text Hierarchy Tokens */
   --text-primary: #fafafa;
-  --text-secondary: rgba(250, 250, 250, 0.72);
+  --text-secondary: rgba(250, 250, 250, 0.74);
   --text-muted: rgba(250, 250, 250, 0.6);
 
-  /* 4-Size Type Scale */
+  /* Strict 4-Size Type Scale */
   --size-display: clamp(3rem, 3.5vw, 3.5rem); /* 48px - 56px */
   --size-heading: 1.5rem; /* 24px */
   --size-body: 1rem; /* 16px */
@@ -44,15 +41,14 @@
   }
 }
 
-/* Subtle Architectural Dot Grid (masked at edges) */
 .bg-dot-matrix {
-  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(255, 255, 255, 0.11) 1px, transparent 1px);
   background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 75% 60% at 50% 20%, #000 40%, transparent 100%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 20%, #000 40%, transparent 100%);
+  mask-image: radial-gradient(ellipse 80% 55% at 50% 15%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 55% at 50% 15%, #000 35%, transparent 100%);
 }
 
-/* Strict 4-Size Type Scale Classes */
+/* Strict 4-Size Type Scale */
 .type-display {
   font-size: var(--size-display);
   line-height: 1.1;
@@ -80,17 +76,27 @@
   font-weight: 500;
 }
 
-/* Layered Glass Surface */
+/* Metallic Display Gradient */
+.text-metallic {
+  background: linear-gradient(180deg, #ffffff 0%, #e4e4e7 55%, #a1a1aa 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Layered Glass */
 .glass-panel {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(255, 255, 255, 0.028) 100%
+    rgba(255, 255, 255, 0.065) 0%,
+    rgba(255, 255, 255, 0.025) 100%
   );
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
   border: 1px solid var(--glass-border);
-  box-shadow: var(--glass-highlight);
+  box-shadow:
+    var(--glass-highlight),
+    0 20px 40px -24px rgba(0, 0, 0, 0.75);
   transition:
     background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
     border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
@@ -101,21 +107,24 @@
 .glass-panel-interactive:hover {
   background: linear-gradient(
     180deg,
-    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.095) 0%,
     rgba(255, 255, 255, 0.04) 100%
   );
-  border-color: rgba(255, 255, 255, 0.18);
-  transform: translateY(-2px);
+  border-color: rgba(16, 185, 129, 0.35);
+  transform: translateY(-4px);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 16px 32px -16px rgba(0, 0, 0, 0.6);
+    inset 0 1px 0 rgba(255, 255, 255, 0.26),
+    0 24px 48px -20px rgba(16, 185, 129, 0.16);
 }
 
-.glass-nav {
+.glass-floating-nav {
   background-color: var(--glass-nav);
   backdrop-filter: blur(20px);
   -webkit-backdrop-filter: blur(20px);
-  border-bottom: 1px solid var(--glass-border);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    0 16px 32px -12px rgba(0, 0, 0, 0.7);
 }
 
 /* Bidirectional Scroll Reveal */
@@ -135,7 +144,7 @@
 
 /* Scroll-Triggered Color-Shifting Heading */
 .heading-shift {
-  color: rgba(250, 250, 250, 0.5);
+  color: rgba(250, 250, 250, 0.48);
   transition: color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 

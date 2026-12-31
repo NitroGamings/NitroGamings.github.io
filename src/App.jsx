@@ -84,6 +84,7 @@ export default function App() {
   const [contactRef, contactVisible] = useInView(0.15);
 
   const liveApps = Array.isArray(appsData?.apps) ? appsData.apps : [];
+  const featuredApp = liveApps[0] || null;
   const lastSyncLabel = formatSyncDate(appsData?.lastUpdated);
   const devUrl =
     appsData?.developerUrl || 'https://play.google.com/store/apps/developer?id=Nitro+Gaming';
@@ -149,94 +150,112 @@ export default function App() {
   const displayVideos = formatNumber(ytStats?.videoCount) || '195';
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-[#09090b] text-zinc-50 flex flex-col">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#070709] text-zinc-50 flex flex-col">
       {/* Subtle Architectural Dot Matrix */}
       <div className="pointer-events-none fixed inset-0 -z-20 bg-dot-matrix" aria-hidden="true" />
 
-      {/* Ambient Light Layer (1 Primary Emerald + 1 Secondary Sky, low opacity, pointer-events-none) */}
+      {/* Scroll-Responsive Ambient Light Layer (1 Primary Emerald + 1 Secondary Sky) */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-40 left-1/2 -translate-x-1/2 h-[520px] w-[720px] rounded-full opacity-[0.15] blur-[110px]"
-          style={{ background: 'radial-gradient(circle, #10b981 0%, transparent 70%)' }}
+          className="absolute -top-40 left-1/2 h-[540px] w-[760px] rounded-full opacity-[0.16] blur-[110px] transition-transform duration-700 ease-out"
+          style={{
+            transform: `translate(-50%, ${scrollProgress * 80}px)`,
+            background: 'radial-gradient(circle, #10b981 0%, transparent 70%)',
+          }}
         />
         <div
-          className="absolute top-[42%] -right-40 h-[440px] w-[440px] rounded-full opacity-[0.12] blur-[110px]"
-          style={{ background: 'radial-gradient(circle, #38bdf8 0%, transparent 70%)' }}
+          className="absolute top-[38%] -right-40 h-[480px] w-[480px] rounded-full opacity-[0.13] blur-[110px] transition-transform duration-700 ease-out"
+          style={{
+            transform: `translateY(${-scrollProgress * 100}px)`,
+            background: 'radial-gradient(circle, #38bdf8 0%, transparent 70%)',
+          }}
         />
       </div>
 
-      {/* Floating Glass Navbar */}
-      <header className="glass-nav sticky top-0 z-40 w-full">
-        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between px-4 py-4 md:px-6">
-          <a
-            href="#"
-            className="type-body font-semibold text-zinc-50 hover:text-emerald-400 transition-colors"
-          >
-            Nitro
-          </a>
-
-          <nav className="hidden md:flex items-center gap-8 type-caption text-zinc-400">
-            <a href="#apps" className="hover:text-zinc-50 transition-colors">
-              Apps
-            </a>
-            <a href="#creator" className="hover:text-zinc-50 transition-colors">
-              YouTube
-            </a>
-            <a href="#about" className="hover:text-zinc-50 transition-colors">
-              About
-            </a>
-            <a href="#contact" className="hover:text-zinc-50 transition-colors">
-              Contact
-            </a>
-          </nav>
-
-          <div className="flex items-center gap-4">
+      {/* Floating Glass Pill Navbar */}
+      <div className="sticky top-0 z-40 w-full px-4 pt-4 md:px-6">
+        <header className="glass-floating-nav mx-auto w-full max-w-[1280px] rounded-2xl overflow-hidden">
+          <div className="flex items-center justify-between px-4 py-3 md:px-6">
             <a
-              href="https://github.com/NitroGamings"
-              target="_blank"
-              rel="noreferrer"
-              aria-label="GitHub Organization"
-              className="p-2 text-zinc-400 hover:text-zinc-50 transition-colors"
+              href="#"
+              className="flex items-center gap-2 type-body font-semibold text-zinc-50 hover:text-emerald-400 transition-colors"
             >
-              <Github className="h-4 w-4" />
+              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono type-caption">
+                N
+              </span>
+              <span>Nitro</span>
             </a>
-            <a
-              href={devUrl}
-              target="_blank"
-              rel="noreferrer"
-              aria-label="Google Play Developer Page"
-              className="p-2 text-zinc-400 hover:text-emerald-400 transition-colors"
-            >
-              <Smartphone className="h-4 w-4" />
-            </a>
+
+            <nav className="hidden md:flex items-center gap-2 type-caption text-zinc-400">
+              {[
+                { href: '#apps', label: 'Apps' },
+                { href: '#creator', label: 'YouTube' },
+                { href: '#about', label: 'About' },
+                { href: '#videos', label: 'Videos' },
+                { href: '#contact', label: 'Contact' },
+              ].map((link) => (
+                <a
+                  key={link.href}
+                  href={link.href}
+                  className="rounded-lg px-4 py-2 hover:bg-white/[0.06] hover:text-zinc-50 transition-colors"
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+
+            <div className="flex items-center gap-2">
+              <a
+                href="https://github.com/NitroGamings"
+                target="_blank"
+                rel="noreferrer"
+                aria-label="GitHub Organization"
+                className="rounded-xl p-2 text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-50 transition-colors"
+              >
+                <Github className="h-4 w-4" />
+              </a>
+              <a
+                href={devUrl}
+                target="_blank"
+                rel="noreferrer"
+                aria-label="Google Play Developer Page"
+                className="rounded-xl p-2 text-zinc-400 hover:bg-emerald-500/10 hover:text-emerald-400 transition-colors"
+              >
+                <Smartphone className="h-4 w-4" />
+              </a>
+            </div>
           </div>
-        </div>
 
-        {/* Scroll-driven progress hairline */}
-        <div className="h-[2px] w-full bg-transparent overflow-hidden">
-          <div
-            className="h-full transition-[width,background-color] duration-150 ease-out"
-            style={{
-              width: `${scrollProgress * 100}%`,
-              backgroundColor: scrollProgress < 0.5 ? '#10b981' : '#38bdf8',
-            }}
-          />
-        </div>
-      </header>
+          <div className="h-[2px] w-full bg-white/[0.04]">
+            <div
+              className="h-full transition-[width,background-color] duration-150 ease-out"
+              style={{
+                width: `${scrollProgress * 100}%`,
+                backgroundColor: scrollProgress < 0.5 ? '#10b981' : '#38bdf8',
+              }}
+            />
+          </div>
+        </header>
+      </div>
 
       <main className="flex-1 w-full">
-        {/* Hero Section (One primary focal point, 8pt spacing, 12-col grid) */}
+        {/* Hero Section */}
         <section className="mx-auto w-full max-w-[1280px] px-4 py-16 md:px-6 lg:py-24">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div
-              className="lg:col-span-8 transition-opacity duration-300"
+              className="lg:col-span-7 transition-opacity duration-300"
               style={{ opacity: Math.max(0.3, 1 - scrollProgress * 1.35) }}
             >
-              <h1 className="type-display text-zinc-50">Nitro</h1>
+              <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-4 py-2 type-caption text-emerald-400 mb-6">
+                <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                Goa, India · Android &amp; Technical Support
+              </div>
 
-              <div className="mt-4 flex flex-wrap items-baseline gap-2 type-body font-medium text-zinc-300">
+              <h1 className="type-display text-metallic">Nitro</h1>
+
+              <div className="mt-4 flex flex-wrap items-center gap-2 type-body font-medium text-zinc-300">
                 <span>Building</span>
-                <span className="inline-block overflow-hidden align-bottom h-[24px]">
+                <span className="inline-flex items-center overflow-hidden h-[24px] rounded-lg border border-white/10 bg-white/[0.04] px-2">
                   <span
                     key={KINETIC_ROLES[roleIndex].label}
                     className="kinetic-word font-semibold"
@@ -245,7 +264,6 @@ export default function App() {
                     {KINETIC_ROLES[roleIndex].label}
                   </span>
                 </span>
-                <span className="text-zinc-400">in Goa, India</span>
               </div>
 
               <p className="mt-6 max-w-2xl type-body text-zinc-400">
@@ -282,33 +300,55 @@ export default function App() {
               </div>
             </div>
 
-            <div className="lg:col-span-4">
-              <div className="glass-panel rounded-2xl p-6 space-y-4">
-                <div className="flex items-center justify-between">
-                  <span className="type-caption text-zinc-400">Overview</span>
-                  <span className="inline-flex items-center gap-1 type-caption text-emerald-400">
-                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
-                    Online
-                  </span>
-                </div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="type-body font-medium text-zinc-100">Google Play</span>
-                  <span className="type-caption text-emerald-400">{liveApps.length} Live Apps</span>
-                </div>
-                <div className="flex items-center justify-between border-b border-white/10 pb-4">
-                  <span className="type-body font-medium text-zinc-100">YouTube</span>
-                  <span className="type-caption text-sky-400">{displaySubscribers} Subs</span>
-                </div>
-                <div className="flex items-center justify-between">
-                  <span className="type-body font-medium text-zinc-100">Data Sync</span>
-                  <span className="type-caption text-zinc-400">Daily Automated</span>
-                </div>
+            {/* Hero Bento Stack */}
+            <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+              {featuredApp && (
+                <a
+                  href={featuredApp.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="group glass-panel glass-panel-interactive col-span-2 rounded-2xl p-6 flex items-center justify-between gap-4"
+                >
+                  <div className="flex items-center gap-4 min-w-0">
+                    <div className="relative shrink-0">
+                      <div
+                        className="absolute inset-0 rounded-xl bg-emerald-500/30 blur-lg opacity-60 group-hover:opacity-100 transition-opacity"
+                        aria-hidden="true"
+                      />
+                      <img
+                        src={featuredApp.icon}
+                        alt={featuredApp.title}
+                        className="relative h-14 w-14 rounded-xl ring-1 ring-white/20 object-cover"
+                      />
+                    </div>
+                    <div className="min-w-0">
+                      <div className="type-caption text-emerald-400">Featured Release</div>
+                      <div className="type-body font-semibold text-zinc-50 truncate mt-1">
+                        {featuredApp.title}
+                      </div>
+                      <div className="type-caption text-zinc-400 truncate">
+                        {featuredApp.genre}
+                      </div>
+                    </div>
+                  </div>
+                  <ArrowUpRight className="h-4 w-4 text-zinc-400 group-hover:text-emerald-400 transition-all group-hover:translate-x-[2px] group-hover:-translate-y-[2px] shrink-0" />
+                </a>
+              )}
+
+              <div className="glass-panel rounded-2xl p-6">
+                <div className="type-heading text-zinc-50">{liveApps.length}</div>
+                <div className="type-caption text-zinc-400 mt-1">Live Play Store Apps</div>
+              </div>
+
+              <div className="glass-panel rounded-2xl p-6">
+                <div className="type-heading text-sky-400">{displaySubscribers}</div>
+                <div className="type-caption text-zinc-400 mt-1">YouTube Subscribers</div>
               </div>
             </div>
           </div>
         </section>
 
-        {/* Google Play Releases (12-col grid, 16px/24px gaps, Layered Glass Cards) */}
+        {/* Google Play Releases */}
         <section
           id="apps"
           ref={appsRef}
@@ -352,13 +392,21 @@ export default function App() {
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
-                    <img
-                      src={app.icon}
-                      alt={`${app.title} icon`}
-                      loading="lazy"
-                      className="h-14 w-14 shrink-0 rounded-xl ring-1 ring-white/15 bg-zinc-950 object-cover"
-                    />
-                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-1 type-caption text-emerald-400">
+                    <div className="relative shrink-0">
+                      <img
+                        src={app.icon}
+                        alt=""
+                        aria-hidden="true"
+                        className="absolute inset-0 h-14 w-14 rounded-xl blur-xl opacity-40 group-hover:opacity-70 transition-opacity object-cover"
+                      />
+                      <img
+                        src={app.icon}
+                        alt={`${app.title} icon`}
+                        loading="lazy"
+                        className="relative h-14 w-14 rounded-xl ring-1 ring-white/20 bg-zinc-950 object-cover"
+                      />
+                    </div>
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-4 py-1 type-caption text-emerald-400">
                       <span className="h-2 w-2 rounded-full bg-emerald-400" />
                       {app.status || 'Live on Google Play'}
                     </span>
@@ -380,7 +428,7 @@ export default function App() {
                     href={app.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 type-caption text-zinc-100 hover:text-emerald-400 transition-colors"
+                    className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 type-caption text-zinc-100 hover:border-emerald-500/40 hover:text-emerald-400 transition-colors"
                   >
                     Play Store
                     <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
@@ -391,7 +439,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* YouTube Milestone + About & Experience (12-col split, 24px gap) */}
+        {/* YouTube Milestone + About & Experience */}
         <section className="mx-auto w-full max-w-[1280px] px-4 py-16 md:px-6 lg:py-20 border-t border-white/10">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
             {/* YouTube Milestone */}
@@ -399,8 +447,13 @@ export default function App() {
               id="creator"
               ref={ytRef}
               data-visible={ytVisible}
-              className="scroll-reveal glass-panel lg:col-span-5 rounded-2xl p-6 flex flex-col justify-between gap-6"
+              className="scroll-reveal glass-panel lg:col-span-5 rounded-2xl p-6 flex flex-col justify-between gap-6 relative overflow-hidden"
             >
+              <div
+                className="pointer-events-none absolute -top-24 -right-24 h-56 w-56 rounded-full opacity-20 blur-[80px]"
+                style={{ background: 'radial-gradient(circle, #38bdf8 0%, transparent 70%)' }}
+                aria-hidden="true"
+              />
               <div>
                 <h2
                   data-visible={ytVisible}
@@ -414,7 +467,7 @@ export default function App() {
                 </p>
 
                 <div className="mt-8">
-                  <div className="type-display text-zinc-50">{displaySubscribers}</div>
+                  <div className="type-display text-metallic">{displaySubscribers}</div>
                   <p className="mt-2 type-body text-zinc-400">
                     subscribers, {displayViews} views, {displayVideos} videos
                   </p>
@@ -431,7 +484,7 @@ export default function App() {
                   href={ytUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 type-body font-medium text-zinc-100 hover:text-sky-400 transition-colors"
+                  className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 type-caption text-zinc-100 hover:border-sky-400/40 hover:text-sky-400 transition-colors"
                 >
                   Visit Channel
                   <ArrowUpRight className="h-4 w-4" />
@@ -468,7 +521,7 @@ export default function App() {
 
               <div className="relative pl-6 border-l border-white/10 space-y-6">
                 <div className="relative flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-                  <span className="absolute -left-[29px] top-2 h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-[#09090b]" />
+                  <span className="absolute -left-[29px] top-2 h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-[#070709]" />
                   <div>
                     <div className="type-body font-medium text-zinc-100">
                       Technical Support Executive
@@ -479,7 +532,7 @@ export default function App() {
                 </div>
 
                 <div className="relative flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
-                  <span className="absolute -left-[29px] top-2 h-2 w-2 rounded-full bg-sky-400 ring-4 ring-[#09090b]" />
+                  <span className="absolute -left-[29px] top-2 h-2 w-2 rounded-full bg-sky-400 ring-4 ring-[#070709]" />
                   <div>
                     <div className="type-body font-medium text-zinc-100">
                       Bachelor of Computer Applications (BCA)
@@ -496,7 +549,7 @@ export default function App() {
                 {SUPPORT_CAPABILITIES.map((item) => (
                   <li
                     key={item}
-                    className="rounded-xl border border-white/10 bg-white/[0.02] p-4 type-body text-zinc-300"
+                    className="rounded-xl border border-white/10 bg-white/[0.03] p-4 type-body text-zinc-300"
                   >
                     {item}
                   </li>
@@ -521,6 +574,7 @@ export default function App() {
         {/* Embedded YouTube Videos */}
         {(ytStats?.featuredVideo?.videoId || ytStats?.latestVideo?.videoId) && (
           <section
+            id="videos"
             ref={videosRef}
             className="mx-auto w-full max-w-[1280px] px-4 py-16 md:px-6 lg:py-20 border-t border-white/10"
           >
@@ -541,11 +595,11 @@ export default function App() {
               {ytStats?.featuredVideo?.videoId && (
                 <div
                   data-visible={videosVisible}
-                  className="scroll-reveal glass-panel lg:col-span-6 rounded-2xl p-6"
+                  className="scroll-reveal glass-panel glass-panel-interactive lg:col-span-6 rounded-2xl p-6"
                 >
                   <div className="flex items-center justify-between gap-4 mb-4">
                     <div className="min-w-0">
-                      <div className="type-caption text-zinc-400">PC Optimization Video</div>
+                      <div className="type-caption text-emerald-400">PC Optimization Video</div>
                       <h3 className="type-body font-semibold text-zinc-100 mt-1 truncate">
                         {ytStats.featuredVideo.title}
                       </h3>
@@ -554,13 +608,13 @@ export default function App() {
                       href={ytStats.featuredVideo.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 type-caption text-zinc-300 hover:text-sky-400 transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 type-caption text-zinc-300 hover:text-sky-400 transition-colors shrink-0"
                     >
                       Watch
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
-                  <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+                  <div className="aspect-video w-full overflow-hidden rounded-xl ring-1 ring-white/15 bg-black">
                     <iframe
                       className="h-full w-full"
                       src={`https://www.youtube-nocookie.com/embed/${ytStats.featuredVideo.videoId}`}
@@ -577,11 +631,11 @@ export default function App() {
                 <div
                   data-visible={videosVisible}
                   style={{ '--reveal-delay': '80ms' }}
-                  className="scroll-reveal glass-panel lg:col-span-6 rounded-2xl p-6"
+                  className="scroll-reveal glass-panel glass-panel-interactive lg:col-span-6 rounded-2xl p-6"
                 >
                   <div className="flex items-center justify-between gap-4 mb-4">
                     <div className="min-w-0">
-                      <div className="type-caption text-zinc-400">Latest Upload</div>
+                      <div className="type-caption text-sky-400">Latest Upload</div>
                       <h3 className="type-body font-semibold text-zinc-100 mt-1 truncate">
                         {ytStats.latestVideo.title}
                       </h3>
@@ -590,13 +644,13 @@ export default function App() {
                       href={ytStats.latestVideo.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 type-caption text-zinc-300 hover:text-sky-400 transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-4 py-2 type-caption text-zinc-300 hover:text-sky-400 transition-colors shrink-0"
                     >
                       Watch
                       <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
-                  <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
+                  <div className="aspect-video w-full overflow-hidden rounded-xl ring-1 ring-white/15 bg-black">
                     <iframe
                       className="h-full w-full"
                       src={`https://www.youtube-nocookie.com/embed/${ytStats.latestVideo.videoId}`}
@@ -619,7 +673,12 @@ export default function App() {
           data-visible={contactVisible}
           className="scroll-reveal mx-auto w-full max-w-[1280px] px-4 py-16 md:px-6 lg:py-20 border-t border-white/10"
         >
-          <div className="glass-panel rounded-2xl p-6 md:p-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
+          <div className="glass-panel rounded-2xl p-6 md:p-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between relative overflow-hidden">
+            <div
+              className="pointer-events-none absolute -bottom-24 -left-24 h-56 w-56 rounded-full opacity-20 blur-[80px]"
+              style={{ background: 'radial-gradient(circle, #10b981 0%, transparent 70%)' }}
+              aria-hidden="true"
+            />
             <div>
               <h2
                 data-visible={contactVisible}
