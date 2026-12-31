@@ -180,10 +180,41 @@ async function fetchYouTubePublicFallback() {
   };
 }
 
+async function fetchYouTubeLatestVideo() {
+  const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${YOUTUBE_CHANNEL_ID}`;
+  const res = await fetch(rssUrl);
+  if (!res.ok) {
+    throw new Error(`YouTube RSS HTTP ${res.status}`);
+  }
+  const xml = await res.text();
+  const match = xml.match(
+    /<entry>[\s\S]*?<yt:videoId>(.*?)<\/yt:videoId>[\s\S]*?<title>(.*?)<\/title>[\s\S]*?<published>(.*?)<\/published>/
+  );
+  if (!match) return null;
+
+  const videoId = match[1].trim();
+  const title = decodeHtmlEntities(match[2].trim());
+  const published = match[3].trim();
+  return {
+    videoId,
+    title,
+    url: `https://www.youtube.com/watch?v=${videoId}`,
+    published,
+  };
+}
+
 async function syncYouTubeStats() {
   console.log(`Syncing YouTube stats for channel "Nitro" (${YOUTUBE_CHANNEL_ID})...`);
   const existing = readJsonSafe(YOUTUBE_PATH);
   const apiKey = process.env.YOUTUBE_API_KEY?.trim();
+
+  let latestVideo = existing?.latestVideo || null;
+  try {
+    const rssVideo = await fetchYouTubeLatestVideo();
+    if (rssVideo?.videoId) latestVideo = rssVideo;
+  } catch (err) {
+    console.warn(`YouTube RSS fetch skipped: ${err.message}`);
+  }
 
   try {
     let stats;
@@ -196,6 +227,7 @@ async function syncYouTubeStats() {
     const merged = {
       ...(existing || {}),
       ...Object.fromEntries(Object.entries(stats).filter(([, v]) => v !== null && v !== undefined)),
+      ...(latestVideo ? { latestVideo } : {}),
       lastUpdated: new Date().toISOString(),
     };
 
@@ -206,6 +238,9 @@ async function syncYouTubeStats() {
   } catch (err) {
     console.error(`YouTube sync failed: ${err.message}`);
     if (existing) {
+      if (latestVideo && latestVideo.videoId !== existing.latestVideo?.videoId) {
+        writeJson(YOUTUBE_PATH, { ...existing, latestVideo, lastUpdated: new Date().toISOString() });
+      }
       console.warn('Preserving existing src/data/youtube.json.');
     } else {
       throw err;

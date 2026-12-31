@@ -9,6 +9,18 @@
   "videoCount": 195,
   "joinedDate": "2013-12-30",
   "country": "India",
-  "source": "youtube-public-page",
-  "lastUpdated": "2026-12-31T09:53:40.932Z"
+  "featuredVideo": {
+    "label": "PC Optimization Guide",
+    "videoId": "XSXnxD3RRwc",
+    "title": "Windows 10 Optimization Guide || Nitro",
+    "url": "https://www.youtube.com/watch?v=XSXnxD3RRwc"
+  },
+  "latestVideo": {
+    "videoId": "dnhNIm4JVAM",
+    "title": "Chamber Clips Part 2 #valorant #valorantclips #valorant3k #gaming #valoranthighlights",
+    "url": "https://www.youtube.com/watch?v=dnhNIm4JVAM",
+    "published": "2024-03-06T00:00:00+00:00"
+  },
+  "source": "youtube-studio-audit",
+  "lastUpdated": "2026-12-31T09:52:35.000Z"
 }
