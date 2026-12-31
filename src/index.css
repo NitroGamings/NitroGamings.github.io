@@ -1,5 +1,30 @@
 @import "tailwindcss";
 
+:root {
+  /* Surface & Depth Tokens */
+  --bg-canvas: #09090b;
+  --glass-surface: rgba(255, 255, 255, 0.04);
+  --glass-surface-hover: rgba(255, 255, 255, 0.065);
+  --glass-nav: rgba(9, 9, 11, 0.72);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+  /* Ambient Accent Tokens (1 primary + 1 secondary) */
+  --accent-primary: #10b981;
+  --accent-secondary: #38bdf8;
+
+  /* Text Hierarchy Tokens */
+  --text-primary: #fafafa;
+  --text-secondary: rgba(250, 250, 250, 0.72);
+  --text-muted: rgba(250, 250, 250, 0.6);
+
+  /* 4-Size Type Scale */
+  --size-display: clamp(3rem, 3.5vw, 3.5rem); /* 48px - 56px */
+  --size-heading: 1.5rem; /* 24px */
+  --size-body: 1rem; /* 16px */
+  --size-caption: 0.75rem; /* 12px */
+}
+
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
@@ -8,46 +33,93 @@
 @layer base {
   html {
     font-family: var(--font-sans);
-    background-color: #09090b;
-    color: #fafafa;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
   }
 
   a:focus-visible,
   button:focus-visible {
-    outline: 2px solid #10b981;
+    outline: 2px solid var(--accent-primary);
     outline-offset: 2px;
   }
 }
 
-/* Bidirectional scroll reveal (comes in on enter, recedes on exit) */
+/* Strict 4-Size Type Scale Classes */
+.type-display {
+  font-size: var(--size-display);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+.type-heading {
+  font-size: var(--size-heading);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  font-weight: 600;
+}
+
+.type-body {
+  font-size: var(--size-body);
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+.type-caption {
+  font-size: var(--size-caption);
+  line-height: 1.4;
+  letter-spacing: 0.02em;
+  font-weight: 500;
+}
+
+/* Layered Glass Surface */
+.glass-panel {
+  background-color: var(--glass-surface);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-highlight);
+  transition: background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.glass-panel-interactive:hover {
+  background-color: var(--glass-surface-hover);
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.glass-nav {
+  background-color: var(--glass-nav);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Bidirectional Scroll Reveal */
 .scroll-reveal {
   opacity: 0;
-  transform: translateY(22px);
-  filter: blur(4px);
+  transform: translateY(16px);
   transition:
-    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
-    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+    opacity 0.6s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
 .scroll-reveal[data-visible="true"] {
   opacity: 1;
   transform: translateY(0);
-  filter: blur(0);
 }
 
-/* Scroll-triggered color-shifting heading */
+/* Scroll-Triggered Color-Shifting Heading */
 .heading-shift {
-  color: #52525b;
-  transition: color 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+  color: rgba(250, 250, 250, 0.52);
+  transition: color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .heading-shift[data-visible="true"] {
-  color: var(--active-color, #fafafa);
+  color: var(--active-color, var(--text-primary));
 }
 
-/* Masked kinetic word swap */
+/* Kinetic Masked Word Swap */
 @keyframes wordReveal {
   0% {
     opacity: 0;
@@ -75,11 +147,10 @@
   .scroll-reveal {
     opacity: 1 !important;
     transform: none !important;
-    filter: none !important;
     transition: none !important;
   }
   .heading-shift {
-    color: var(--active-color, #fafafa) !important;
+    color: var(--active-color, var(--text-primary)) !important;
     transition: none !important;
   }
   .kinetic-word {

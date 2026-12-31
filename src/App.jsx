@@ -4,10 +4,32 @@ import appsData from './data/apps.json';
 import youtubeData from './data/youtube.json';
 
 const KINETIC_ROLES = [
-  { label: 'Android Apps', color: '#34d399' },
+  { label: 'Android Apps', color: '#10b981' },
   { label: 'Custom PCs', color: '#38bdf8' },
-  { label: 'Mobile Games', color: '#f59e0b' },
-  { label: 'Tech Support', color: '#f43f5e' },
+  { label: 'Mobile Games', color: '#10b981' },
+  { label: 'Tech Support', color: '#38bdf8' },
+];
+
+const SUPPORT_CAPABILITIES = [
+  'Hardware and software diagnostics',
+  'Custom PC assembly and thermal tuning',
+  'Incident reporting and root-cause escalation',
+  'Helpdesk coordination and client operations',
+];
+
+const TECH_STACK = [
+  {
+    area: 'Android & Games',
+    tools: 'Kotlin, Java, Jetpack Compose, Play Console',
+  },
+  {
+    area: 'PC Hardware & Systems',
+    tools: 'Custom PC Building, Windows Telemetry, Node.js',
+  },
+  {
+    area: 'Web & Deployment',
+    tools: 'React, Vite, Tailwind CSS, GitHub Actions',
+  },
 ];
 
 function useInView(threshold = 0.14) {
@@ -21,9 +43,7 @@ function useInView(threshold = 0.14) {
       return;
     }
     const observer = new IntersectionObserver(
-      ([entry]) => {
-        setVisible(entry.isIntersecting);
-      },
+      ([entry]) => setVisible(entry.isIntersecting),
       { threshold, rootMargin: '0px 0px -6% 0px' }
     );
     observer.observe(el);
@@ -50,28 +70,6 @@ function formatNumber(num) {
   if (typeof num !== 'number' || !Number.isFinite(num)) return null;
   return new Intl.NumberFormat('en-US').format(num);
 }
-
-const SUPPORT_CAPABILITIES = [
-  'End-to-end hardware and software diagnostics',
-  'Custom PC building, component selection, and thermal tuning',
-  'Structured incident reporting and root-cause escalation',
-  'Helpdesk coordination and client operations',
-];
-
-const TECH_STACK = [
-  {
-    area: 'Android & Games',
-    tools: 'Kotlin, Java, Jetpack Compose, Play Console, Mobile Game Prototyping',
-  },
-  {
-    area: 'PC Hardware & Systems',
-    tools: 'Custom PC Assembly, Component Diagnostics, Windows Telemetry, Node.js Scripting',
-  },
-  {
-    area: 'Web & Deployment',
-    tools: 'React, Vite, Tailwind CSS, REST APIs, GitHub Actions, GitHub Pages',
-  },
-];
 
 export default function App() {
   const [ytStats, setYtStats] = useState(youtubeData);
@@ -151,39 +149,51 @@ export default function App() {
   const displayVideos = formatNumber(ytStats?.videoCount) || '195';
 
   return (
-    <div className="min-h-screen w-full bg-[#09090b] text-zinc-100 flex flex-col">
-      {/* Edge-to-Edge Header */}
-      <header className="sticky top-0 z-40 w-full border-b border-white/[0.08] bg-[#09090b]/90 backdrop-blur-md">
-        <div className="flex w-full items-center justify-between px-5 py-4 sm:px-8 lg:px-12">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#09090b] text-zinc-50 flex flex-col">
+      {/* Ambient Light Layer (1 Primary Emerald + 1 Secondary Sky, low opacity, pointer-events-none) */}
+      <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
+        <div
+          className="absolute -top-40 left-1/2 -translate-x-1/2 h-[480px] w-[640px] rounded-full opacity-[0.14] blur-[110px]"
+          style={{ background: 'radial-gradient(circle, #10b981 0%, transparent 70%)' }}
+        />
+        <div
+          className="absolute top-[42%] -right-40 h-[420px] w-[420px] rounded-full opacity-[0.11] blur-[110px]"
+          style={{ background: 'radial-gradient(circle, #38bdf8 0%, transparent 70%)' }}
+        />
+      </div>
+
+      {/* Floating Glass Navbar */}
+      <header className="glass-nav sticky top-0 z-40 w-full">
+        <div className="mx-auto flex w-full max-w-[1280px] items-center justify-between px-4 py-4 md:px-6">
           <a
             href="#"
-            className="text-sm font-semibold tracking-tight text-zinc-100 hover:text-white transition-colors"
+            className="type-body font-semibold text-zinc-50 hover:text-emerald-400 transition-colors"
           >
             Nitro
           </a>
 
-          <nav className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
-            <a href="#apps" className="hover:text-zinc-100 transition-colors">
+          <nav className="hidden md:flex items-center gap-8 type-caption text-zinc-400">
+            <a href="#apps" className="hover:text-zinc-50 transition-colors">
               Apps
             </a>
-            <a href="#creator" className="hover:text-zinc-100 transition-colors">
+            <a href="#creator" className="hover:text-zinc-50 transition-colors">
               YouTube
             </a>
-            <a href="#about" className="hover:text-zinc-100 transition-colors">
+            <a href="#about" className="hover:text-zinc-50 transition-colors">
               About
             </a>
-            <a href="#contact" className="hover:text-zinc-100 transition-colors">
+            <a href="#contact" className="hover:text-zinc-50 transition-colors">
               Contact
             </a>
           </nav>
 
-          <div className="flex items-center gap-4 text-sm">
+          <div className="flex items-center gap-4">
             <a
               href="https://github.com/NitroGamings"
               target="_blank"
               rel="noreferrer"
               aria-label="GitHub Organization"
-              className="text-zinc-400 hover:text-zinc-100 transition-colors"
+              className="p-2 text-zinc-400 hover:text-zinc-50 transition-colors"
             >
               <Github className="h-4 w-4" />
             </a>
@@ -192,150 +202,144 @@ export default function App() {
               target="_blank"
               rel="noreferrer"
               aria-label="Google Play Developer Page"
-              className="text-zinc-400 hover:text-emerald-400 transition-colors"
+              className="p-2 text-zinc-400 hover:text-emerald-400 transition-colors"
             >
               <Smartphone className="h-4 w-4" />
             </a>
           </div>
         </div>
-        {/* Scroll-driven color-shifting progress hairline */}
+
+        {/* Scroll-driven progress hairline */}
         <div className="h-[2px] w-full bg-transparent overflow-hidden">
           <div
             className="h-full transition-[width,background-color] duration-150 ease-out"
             style={{
               width: `${scrollProgress * 100}%`,
-              backgroundColor:
-                scrollProgress < 0.25
-                  ? '#10b981'
-                  : scrollProgress < 0.5
-                    ? '#38bdf8'
-                    : scrollProgress < 0.75
-                      ? '#f59e0b'
-                      : '#f43f5e',
+              backgroundColor: scrollProgress < 0.5 ? '#10b981' : '#38bdf8',
             }}
           />
         </div>
       </header>
 
       <main className="flex-1 w-full">
-        {/* Hero Band - Full Width Architectural Split */}
-        <section className="w-full border-b border-white/[0.08]">
-          <div className="grid w-full grid-cols-1 lg:grid-cols-12">
+        {/* Hero Section (One primary focal point, 8pt spacing, 12-col grid) */}
+        <section className="mx-auto w-full max-w-[1280px] px-4 py-16 md:px-6 lg:py-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
             <div
-              className="lg:col-span-8 px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24 transition-opacity duration-300"
-              style={{ opacity: Math.max(0.25, 1 - scrollProgress * 1.4) }}
+              className="lg:col-span-8 transition-opacity duration-300"
+              style={{ opacity: Math.max(0.3, 1 - scrollProgress * 1.35) }}
             >
-              <h1 className="text-4xl font-semibold tracking-[-0.03em] text-zinc-50 sm:text-6xl lg:text-7xl">
-                Nitro
-              </h1>
-              <div className="mt-4 flex flex-wrap items-baseline gap-x-2 text-lg text-zinc-300 sm:text-xl">
+              <h1 className="type-display text-zinc-50">Nitro</h1>
+
+              <div className="mt-4 flex flex-wrap items-baseline gap-2 type-body font-medium text-zinc-300">
                 <span>Building</span>
-                <span className="inline-block overflow-hidden align-bottom h-[1.45em]">
+                <span className="inline-block overflow-hidden align-bottom h-[24px]">
                   <span
                     key={KINETIC_ROLES[roleIndex].label}
-                    className="kinetic-word font-medium"
+                    className="kinetic-word font-semibold"
                     style={{ color: KINETIC_ROLES[roleIndex].color }}
                   >
                     {KINETIC_ROLES[roleIndex].label}
                   </span>
                 </span>
-                <span className="text-zinc-500">· Goa, India</span>
+                <span className="text-zinc-400">in Goa, India</span>
               </div>
-              <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400">
-                I build and ship Android applications on Google Play under Nitro Gaming, work as a
-                Technical Support Executive at Cranberry Analytics Pvt. Ltd., and spend my time
-                building custom PCs and exploring mobile and desktop systems.
+
+              <p className="mt-6 max-w-2xl type-body text-zinc-400">
+                Shipping Android applications on Google Play under Nitro Gaming, working as a
+                Technical Support Executive at Cranberry Analytics Pvt. Ltd., and building custom PCs.
               </p>
+
+              <div className="mt-8 flex flex-wrap items-center gap-4">
+                <a
+                  href="#apps"
+                  className="inline-flex items-center gap-2 rounded-xl bg-zinc-50 px-6 py-4 type-body font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors"
+                >
+                  Explore Apps
+                  <ArrowUpRight className="h-4 w-4" />
+                </a>
+                <a
+                  href="https://github.com/NitroGamings"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="glass-panel glass-panel-interactive inline-flex items-center gap-2 rounded-xl px-6 py-4 type-body font-medium text-zinc-100"
+                >
+                  <Github className="h-4 w-4" />
+                  GitHub
+                </a>
+                <a
+                  href={ytUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="glass-panel glass-panel-interactive inline-flex items-center gap-2 rounded-xl px-6 py-4 type-body font-medium text-zinc-100"
+                >
+                  <Youtube className="h-4 w-4" />
+                  YouTube
+                </a>
+              </div>
             </div>
 
-            <div className="lg:col-span-4 border-t lg:border-t-0 lg:border-l border-white/[0.08] flex flex-col justify-between">
-              <a
-                href="#apps"
-                className="group flex flex-1 items-center justify-between border-b border-white/[0.08] px-5 py-5 sm:px-8 hover:bg-white/[0.03] transition-colors cursor-pointer"
-              >
-                <div>
-                  <div className="text-sm font-medium text-zinc-100">Explore Apps</div>
-                  <div className="text-xs text-zinc-500 mt-0.5">
-                    {liveApps.length} live releases on Google Play
-                  </div>
+            <div className="lg:col-span-4">
+              <div className="glass-panel rounded-2xl p-6 space-y-4">
+                <div className="type-caption text-zinc-400">Active Channels</div>
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <span className="type-body font-medium text-zinc-100">Google Play</span>
+                  <span className="type-caption text-emerald-400">{liveApps.length} Live Apps</span>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-zinc-500 group-hover:text-emerald-400 transition-colors" />
-              </a>
-
-              <a
-                href="https://github.com/NitroGamings"
-                target="_blank"
-                rel="noreferrer"
-                className="group flex flex-1 items-center justify-between border-b border-white/[0.08] px-5 py-5 sm:px-8 hover:bg-white/[0.03] transition-colors cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <Github className="h-4 w-4 text-zinc-400" />
-                  <div>
-                    <div className="text-sm font-medium text-zinc-100">GitHub</div>
-                    <div className="text-xs text-zinc-500 mt-0.5">github.com/NitroGamings</div>
-                  </div>
+                <div className="flex items-center justify-between border-b border-white/10 pb-4">
+                  <span className="type-body font-medium text-zinc-100">YouTube</span>
+                  <span className="type-caption text-sky-400">{displaySubscribers} Subs</span>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-zinc-500 group-hover:text-zinc-100 transition-colors" />
-              </a>
-
-              <a
-                href={ytUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex flex-1 items-center justify-between px-5 py-5 sm:px-8 hover:bg-white/[0.03] transition-colors cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
-                  <Youtube className="h-4 w-4 text-zinc-400 group-hover:text-red-400 transition-colors" />
-                  <div>
-                    <div className="text-sm font-medium text-zinc-100">YouTube</div>
-                    <div className="text-xs text-zinc-500 mt-0.5">
-                      Nitro ({ytStats?.handle || '@onlyNITRO'})
-                    </div>
-                  </div>
+                <div className="flex items-center justify-between">
+                  <span className="type-body font-medium text-zinc-100">Sync Schedule</span>
+                  <span className="type-caption text-zinc-400">Daily Automated</span>
                 </div>
-                <ArrowUpRight className="h-4 w-4 text-zinc-500 group-hover:text-zinc-100 transition-colors" />
-              </a>
+              </div>
             </div>
           </div>
         </section>
 
-        {/* Live Play Store Apps - Edge-to-Edge Hairline Grid */}
-        <section id="apps" ref={appsRef} className="w-full border-b border-white/[0.08]">
-          <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-white/[0.08] px-5 py-6 sm:px-8 lg:px-12">
+        {/* Google Play Releases (12-col grid, 16px/24px gaps, Layered Glass Cards) */}
+        <section
+          id="apps"
+          ref={appsRef}
+          className="mx-auto w-full max-w-[1280px] px-4 py-16 md:px-6 lg:py-20 border-t border-white/10"
+        >
+          <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between mb-8">
             <div>
               <h2
                 data-visible={appsVisible}
-                style={{ '--active-color': '#34d399' }}
-                className="heading-shift text-xl font-semibold tracking-tight sm:text-2xl"
+                style={{ '--active-color': '#10b981' }}
+                className="heading-shift type-heading"
               >
                 Google Play Releases
               </h2>
-              <p className="mt-1 text-sm text-zinc-400">
-                Active production apps and games published under Nitro Gaming.
+              <p className="mt-2 type-body text-zinc-400">
+                Active production releases published under Nitro Gaming.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-5 text-xs text-zinc-400">
-              <span>Auto-synced with Google Play ({lastSyncLabel})</span>
+            <div className="flex flex-wrap items-center gap-4 type-caption text-zinc-400">
+              <span>Synced {lastSyncLabel}</span>
               <a
                 href={devUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1 font-medium text-emerald-400 hover:text-emerald-300 transition-colors"
+                className="inline-flex items-center gap-1 text-emerald-400 hover:text-emerald-300 transition-colors"
               >
                 Developer Page
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>
 
-          <div className="grid w-full grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-px bg-white/[0.08]">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 md:gap-6">
             {liveApps.map((app, index) => (
               <article
                 key={app.appId}
                 data-visible={appsVisible}
-                style={{ '--reveal-delay': `${index * 90}ms` }}
-                className="scroll-reveal flex flex-col justify-between bg-[#09090b] p-5 sm:p-7 hover:bg-[#101013] transition-colors"
+                style={{ '--reveal-delay': `${index * 80}ms` }}
+                className="scroll-reveal glass-panel glass-panel-interactive lg:col-span-6 rounded-2xl p-6 flex flex-col justify-between gap-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -343,21 +347,21 @@ export default function App() {
                       src={app.icon}
                       alt={`${app.title} icon`}
                       loading="lazy"
-                      className="h-14 w-14 shrink-0 rounded-xl border border-white/[0.08] bg-zinc-950 object-cover"
+                      className="h-14 w-14 shrink-0 rounded-xl border border-white/10 bg-zinc-950 object-cover"
                     />
-                    <span className="inline-flex items-center gap-1.5 text-xs text-emerald-400">
-                      <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span className="inline-flex items-center gap-1 type-caption text-emerald-400">
+                      <span className="h-2 w-2 rounded-full bg-emerald-400" />
                       {app.status || 'Live on Google Play'}
                     </span>
                   </div>
 
-                  <h3 className="mt-5 text-base font-semibold text-zinc-100">{app.title}</h3>
-                  <p className="mt-0.5 text-xs font-mono text-zinc-500 truncate">{app.appId}</p>
-                  <p className="mt-3 text-sm leading-relaxed text-zinc-400">{app.summary}</p>
+                  <h3 className="mt-6 type-heading text-zinc-50">{app.title}</h3>
+                  <p className="mt-1 type-caption font-mono text-zinc-400 truncate">{app.appId}</p>
+                  <p className="mt-4 type-body text-zinc-400">{app.summary}</p>
                 </div>
 
-                <div className="mt-6 pt-4 border-t border-white/[0.06] flex items-center justify-between gap-3">
-                  <span className="text-xs text-zinc-500">
+                <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4">
+                  <span className="type-caption text-zinc-400">
                     {app.category || 'App'}
                     {app.genre ? `, ${app.genre}` : ''}
                   </span>
@@ -365,10 +369,10 @@ export default function App() {
                     href={app.url}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 text-xs font-medium text-zinc-200 hover:text-emerald-400 transition-colors"
+                    className="inline-flex items-center gap-1 type-caption text-zinc-100 hover:text-emerald-400 transition-colors"
                   >
                     Play Store
-                    <ArrowUpRight className="h-3.5 w-3.5" />
+                    <ArrowUpRight className="h-4 w-4" />
                   </a>
                 </div>
               </article>
@@ -376,126 +380,124 @@ export default function App() {
           </div>
         </section>
 
-        {/* YouTube Milestone + Experience Split */}
-        <section className="w-full border-b border-white/[0.08]">
-          <div className="grid w-full grid-cols-1 lg:grid-cols-12">
-            {/* YouTube Achievement Spotlight */}
+        {/* YouTube Milestone + About & Experience (12-col split, 24px gap) */}
+        <section className="mx-auto w-full max-w-[1280px] px-4 py-16 md:px-6 lg:py-20 border-t border-white/10">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+            {/* YouTube Milestone */}
             <div
               id="creator"
               ref={ytRef}
               data-visible={ytVisible}
-              className="scroll-reveal lg:col-span-5 px-5 py-12 sm:px-8 sm:py-14 lg:px-12 flex flex-col justify-between"
+              className="scroll-reveal glass-panel lg:col-span-5 rounded-2xl p-6 flex flex-col justify-between gap-6"
             >
               <div>
                 <h2
                   data-visible={ytVisible}
-                  style={{ '--active-color': '#f87171' }}
-                  className="heading-shift text-xl font-semibold tracking-tight sm:text-2xl"
+                  style={{ '--active-color': '#38bdf8' }}
+                  className="heading-shift type-heading"
                 >
                   YouTube Milestone
                 </h2>
-                <p className="mt-1 text-sm text-zinc-400">
+                <p className="mt-2 type-caption text-zinc-400">
                   {ytStats?.channelName || 'Nitro'} ({ytStats?.handle || '@onlyNITRO'})
                 </p>
 
                 <div className="mt-8">
-                  <div className="text-4xl font-semibold tracking-tight text-zinc-50 sm:text-5xl">
-                    {displaySubscribers}
-                  </div>
-                  <div className="mt-1 text-sm text-zinc-400">
+                  <div className="type-display text-zinc-50">{displaySubscribers}</div>
+                  <p className="mt-2 type-body text-zinc-400">
                     subscribers, {displayViews} views, {displayVideos} videos
-                  </div>
+                  </p>
                 </div>
 
-                <p className="mt-6 text-sm leading-relaxed text-zinc-400 max-w-md">
+                <p className="mt-6 type-body text-zinc-400">
                   Currently on hiatus while focusing on Android apps and technical support work.
-                  Proud of the gaming and tech community built since December 2013.
+                  Built since December 2013.
                 </p>
               </div>
 
-              <div className="mt-8 flex flex-wrap items-center justify-between gap-4 pt-6 border-t border-white/[0.06]">
+              <div className="pt-4 border-t border-white/10 flex items-center justify-between gap-4">
                 <a
                   href={ytUrl}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-zinc-100 hover:text-red-400 transition-colors"
+                  className="inline-flex items-center gap-1 type-body font-medium text-zinc-100 hover:text-sky-400 transition-colors"
                 >
                   Visit Channel
                   <ArrowUpRight className="h-4 w-4" />
                 </a>
-                <span className="text-xs text-zinc-500">
+                <span className="type-caption text-zinc-400">
                   {ytLiveSource
-                    ? 'Live via YouTube Data API'
+                    ? 'Live via YouTube API'
                     : `Synced ${formatSyncDate(ytStats?.lastUpdated)}`}
                 </span>
               </div>
             </div>
 
-            {/* About, Experience, Education & Technical Stack */}
+            {/* About & Experience */}
             <div
               id="about"
               ref={aboutRef}
               data-visible={aboutVisible}
-              style={{ '--reveal-delay': '100ms' }}
-              className="scroll-reveal lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/[0.08] px-5 py-12 sm:px-8 sm:py-14 lg:px-12"
+              style={{ '--reveal-delay': '80ms' }}
+              className="scroll-reveal glass-panel lg:col-span-7 rounded-2xl p-6 space-y-6"
             >
-              <h2
-                data-visible={aboutVisible}
-                style={{ '--active-color': '#38bdf8' }}
-                className="heading-shift text-xl font-semibold tracking-tight sm:text-2xl"
-              >
-                About &amp; Experience
-              </h2>
-              <p className="mt-2 text-sm leading-relaxed text-zinc-400">
-                Saiesh Devidas, based in Goa, India. Developer behind Nitro Gaming on Google Play
-                and the Nitro YouTube channel.
-              </p>
+              <div>
+                <h2
+                  data-visible={aboutVisible}
+                  style={{ '--active-color': '#10b981' }}
+                  className="heading-shift type-heading"
+                >
+                  About &amp; Experience
+                </h2>
+                <p className="mt-2 type-body text-zinc-400">
+                  Saiesh Devidas, based in Goa, India. Developer behind Nitro Gaming on Google Play
+                  and the Nitro YouTube channel.
+                </p>
+              </div>
 
-              <div className="mt-6 divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 py-4">
+              <div className="divide-y divide-white/10 border-t border-b border-white/10">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 py-4">
                   <div>
-                    <div className="text-sm font-medium text-zinc-100">
+                    <div className="type-body font-medium text-zinc-100">
                       Technical Support Executive
                     </div>
-                    <div className="text-sm text-zinc-400">
-                      Cranberry Analytics Pvt. Ltd.
-                    </div>
+                    <div className="type-caption text-zinc-400">Cranberry Analytics Pvt. Ltd.</div>
                   </div>
-                  <span className="text-xs font-mono text-zinc-500">Oct 2023 – Present</span>
+                  <span className="type-caption font-mono text-zinc-400">Oct 2023 – Present</span>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 py-4">
+                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 py-4">
                   <div>
-                    <div className="text-sm font-medium text-zinc-100">
+                    <div className="type-body font-medium text-zinc-100">
                       Bachelor of Computer Applications (BCA)
                     </div>
-                    <div className="text-sm text-zinc-400">
+                    <div className="type-caption text-zinc-400">
                       Shree Damodar College of Commerce &amp; Economics, Goa University
                     </div>
                   </div>
-                  <span className="text-xs font-mono text-zinc-500">2022</span>
+                  <span className="type-caption font-mono text-zinc-400">2022</span>
                 </div>
               </div>
 
-              <ul className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <ul className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {SUPPORT_CAPABILITIES.map((item) => (
                   <li
                     key={item}
-                    className="border border-white/[0.08] px-4 py-3 text-sm text-zinc-300"
+                    className="rounded-xl border border-white/10 bg-white/[0.02] p-4 type-body text-zinc-300"
                   >
                     {item}
                   </li>
                 ))}
               </ul>
 
-              <div className="mt-8 divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
+              <div className="divide-y divide-white/10 border-t border-white/10">
                 {TECH_STACK.map((row) => (
                   <div
                     key={row.area}
-                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1 py-3.5 text-sm"
+                    className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 py-4"
                   >
-                    <span className="font-medium text-zinc-200">{row.area}</span>
-                    <span className="text-zinc-400">{row.tools}</span>
+                    <span className="type-body font-medium text-zinc-100">{row.area}</span>
+                    <span className="type-caption text-zinc-400">{row.tools}</span>
                   </div>
                 ))}
               </div>
@@ -503,19 +505,35 @@ export default function App() {
           </div>
         </section>
 
-        {/* Embedded YouTube Videos (PC Optimization + Latest Upload) */}
+        {/* Embedded YouTube Videos */}
         {(ytStats?.featuredVideo?.videoId || ytStats?.latestVideo?.videoId) && (
-          <section ref={videosRef} className="w-full border-b border-white/[0.08]">
-            <div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-px bg-white/[0.08]">
+          <section
+            ref={videosRef}
+            className="mx-auto w-full max-w-[1280px] px-4 py-16 md:px-6 lg:py-20 border-t border-white/10"
+          >
+            <div className="mb-8">
+              <h2
+                data-visible={videosVisible}
+                style={{ '--active-color': '#38bdf8' }}
+                className="heading-shift type-heading"
+              >
+                Featured Videos
+              </h2>
+              <p className="mt-2 type-body text-zinc-400">
+                PC optimization guide and latest channel upload.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
               {ytStats?.featuredVideo?.videoId && (
                 <div
                   data-visible={videosVisible}
-                  className="scroll-reveal bg-[#09090b] p-5 sm:p-8 lg:px-12"
+                  className="scroll-reveal glass-panel lg:col-span-6 rounded-2xl p-6"
                 >
                   <div className="flex items-center justify-between gap-4 mb-4">
-                    <div>
-                      <div className="text-xs text-zinc-500">PC Optimization Video</div>
-                      <h3 className="text-base font-semibold text-zinc-100 mt-0.5">
+                    <div className="min-w-0">
+                      <div className="type-caption text-zinc-400">PC Optimization Video</div>
+                      <h3 className="type-body font-semibold text-zinc-100 mt-1 truncate">
                         {ytStats.featuredVideo.title}
                       </h3>
                     </div>
@@ -523,13 +541,13 @@ export default function App() {
                       href={ytStats.featuredVideo.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-red-400 transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 type-caption text-zinc-300 hover:text-sky-400 transition-colors shrink-0"
                     >
                       Watch
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
-                  <div className="aspect-video w-full overflow-hidden border border-white/[0.08] bg-black">
+                  <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
                     <iframe
                       className="h-full w-full"
                       src={`https://www.youtube-nocookie.com/embed/${ytStats.featuredVideo.videoId}`}
@@ -545,13 +563,13 @@ export default function App() {
               {ytStats?.latestVideo?.videoId && (
                 <div
                   data-visible={videosVisible}
-                  style={{ '--reveal-delay': '120ms' }}
-                  className="scroll-reveal bg-[#09090b] p-5 sm:p-8 lg:px-12"
+                  style={{ '--reveal-delay': '80ms' }}
+                  className="scroll-reveal glass-panel lg:col-span-6 rounded-2xl p-6"
                 >
                   <div className="flex items-center justify-between gap-4 mb-4">
                     <div className="min-w-0">
-                      <div className="text-xs text-zinc-500">Latest Upload</div>
-                      <h3 className="text-base font-semibold text-zinc-100 mt-0.5 truncate">
+                      <div className="type-caption text-zinc-400">Latest Upload</div>
+                      <h3 className="type-body font-semibold text-zinc-100 mt-1 truncate">
                         {ytStats.latestVideo.title}
                       </h3>
                     </div>
@@ -559,13 +577,13 @@ export default function App() {
                       href={ytStats.latestVideo.url}
                       target="_blank"
                       rel="noreferrer"
-                      className="inline-flex items-center gap-1 text-xs text-zinc-400 hover:text-red-400 transition-colors shrink-0"
+                      className="inline-flex items-center gap-1 type-caption text-zinc-300 hover:text-sky-400 transition-colors shrink-0"
                     >
                       Watch
-                      <ArrowUpRight className="h-3.5 w-3.5" />
+                      <ArrowUpRight className="h-4 w-4" />
                     </a>
                   </div>
-                  <div className="aspect-video w-full overflow-hidden border border-white/[0.08] bg-black">
+                  <div className="aspect-video w-full overflow-hidden rounded-xl border border-white/10 bg-black">
                     <iframe
                       className="h-full w-full"
                       src={`https://www.youtube-nocookie.com/embed/${ytStats.latestVideo.videoId}`}
@@ -586,26 +604,26 @@ export default function App() {
           id="contact"
           ref={contactRef}
           data-visible={contactVisible}
-          className="scroll-reveal w-full border-b border-white/[0.08]"
+          className="scroll-reveal mx-auto w-full max-w-[1280px] px-4 py-16 md:px-6 lg:py-20 border-t border-white/10"
         >
-          <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between px-5 py-12 sm:px-8 lg:px-12">
+          <div className="glass-panel rounded-2xl p-6 md:p-8 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
             <div>
               <h2
                 data-visible={contactVisible}
-                style={{ '--active-color': '#f59e0b' }}
-                className="heading-shift text-xl font-semibold tracking-tight sm:text-2xl"
+                style={{ '--active-color': '#10b981' }}
+                className="heading-shift type-heading"
               >
                 Contact
               </h2>
-              <p className="mt-1 text-sm text-zinc-400">
+              <p className="mt-2 type-body text-zinc-400">
                 Available for Android development, technical support, and product feedback.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-4">
               <a
                 href="mailto:devidassaiesh@gmail.com"
-                className="inline-flex items-center gap-2 bg-zinc-100 px-4 py-2.5 text-sm font-medium text-zinc-950 hover:bg-emerald-400 transition-colors"
+                className="inline-flex items-center gap-2 rounded-xl bg-zinc-50 px-6 py-4 type-body font-semibold text-zinc-950 hover:bg-emerald-400 transition-colors"
               >
                 <Mail className="h-4 w-4" />
                 devidassaiesh@gmail.com
@@ -614,37 +632,39 @@ export default function App() {
                 href="https://github.com/NitroGamings"
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 border border-white/[0.12] px-4 py-2.5 text-sm text-zinc-200 hover:border-white/30 transition-colors"
+                className="glass-panel glass-panel-interactive inline-flex items-center gap-1 rounded-xl px-4 py-4 type-body text-zinc-100"
               >
                 GitHub
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
                 href={devUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 border border-white/[0.12] px-4 py-2.5 text-sm text-zinc-200 hover:border-white/30 transition-colors"
+                className="glass-panel glass-panel-interactive inline-flex items-center gap-1 rounded-xl px-4 py-4 type-body text-zinc-100"
               >
                 Google Play
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
               <a
                 href={ytUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex items-center gap-1.5 border border-white/[0.12] px-4 py-2.5 text-sm text-zinc-200 hover:border-white/30 transition-colors"
+                className="glass-panel glass-panel-interactive inline-flex items-center gap-1 rounded-xl px-4 py-4 type-body text-zinc-100"
               >
                 YouTube
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
           </div>
         </section>
       </main>
 
-      <footer className="w-full px-5 py-6 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
-        <span>© {new Date().getFullYear()} Nitro</span>
-        <span>Hosted on GitHub Pages, updated daily via GitHub Actions</span>
+      <footer className="w-full border-t border-white/10">
+        <div className="mx-auto w-full max-w-[1280px] px-4 py-6 md:px-6 flex flex-col sm:flex-row items-center justify-between gap-2 type-caption text-zinc-400">
+          <span>© {new Date().getFullYear()} Nitro</span>
+          <span>Hosted on GitHub Pages, updated daily via GitHub Actions</span>
+        </div>
       </footer>
     </div>
   );
