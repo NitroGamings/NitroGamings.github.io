@@ -19,9 +19,71 @@
   }
 }
 
+/* Bidirectional scroll reveal (comes in on enter, recedes on exit) */
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  filter: blur(4px);
+  transition:
+    opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.65s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.scroll-reveal[data-visible="true"] {
+  opacity: 1;
+  transform: translateY(0);
+  filter: blur(0);
+}
+
+/* Scroll-triggered color-shifting heading */
+.heading-shift {
+  color: #52525b;
+  transition: color 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.heading-shift[data-visible="true"] {
+  color: var(--active-color, #fafafa);
+}
+
+/* Masked kinetic word swap */
+@keyframes wordReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(100%);
+  }
+  12%, 82% {
+    opacity: 1;
+    transform: translateY(0%);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-100%);
+  }
+}
+
+.kinetic-word {
+  display: inline-block;
+  animation: wordReveal 2.6s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .scroll-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+    filter: none !important;
+    transition: none !important;
+  }
+  .heading-shift {
+    color: var(--active-color, #fafafa) !important;
+    transition: none !important;
+  }
+  .kinetic-word {
+    animation: none !important;
   }
   *,
   *::before,

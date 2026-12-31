@@ -1,7 +1,37 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowUpRight, Github, Mail, Smartphone, Youtube } from 'lucide-react';
 import appsData from './data/apps.json';
 import youtubeData from './data/youtube.json';
+
+const KINETIC_ROLES = [
+  { label: 'Android Apps', color: '#34d399' },
+  { label: 'Custom PCs', color: '#38bdf8' },
+  { label: 'Mobile Games', color: '#f59e0b' },
+  { label: 'Tech Support', color: '#f43f5e' },
+];
+
+function useInView(threshold = 0.14) {
+  const ref = useRef(null);
+  const [visible, setVisible] = useState(false);
+
+  useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof IntersectionObserver === 'undefined') {
+      setVisible(true);
+      return;
+    }
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        setVisible(entry.isIntersecting);
+      },
+      { threshold, rootMargin: '0px 0px -6% 0px' }
+    );
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, [threshold]);
+
+  return [ref, visible];
+}
 
 function formatSyncDate(isoString) {
   if (!isoString) return 'Recently';
@@ -46,12 +76,39 @@ const TECH_STACK = [
 export default function App() {
   const [ytStats, setYtStats] = useState(youtubeData);
   const [ytLiveSource, setYtLiveSource] = useState(false);
+  const [roleIndex, setRoleIndex] = useState(0);
+  const [scrollProgress, setScrollProgress] = useState(0);
+
+  const [appsRef, appsVisible] = useInView(0.1);
+  const [ytRef, ytVisible] = useInView(0.15);
+  const [aboutRef, aboutVisible] = useInView(0.12);
+  const [videosRef, videosVisible] = useInView(0.12);
+  const [contactRef, contactVisible] = useInView(0.15);
 
   const liveApps = Array.isArray(appsData?.apps) ? appsData.apps : [];
   const lastSyncLabel = formatSyncDate(appsData?.lastUpdated);
   const devUrl =
     appsData?.developerUrl || 'https://play.google.com/store/apps/developer?id=Nitro+Gaming';
   const ytUrl = ytStats?.url || 'https://www.youtube.com/@onlyNITRO';
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setRoleIndex((prev) => (prev + 1) % KINETIC_ROLES.length);
+    }, 2600);
+    return () => clearInterval(interval);
+  }, []);
+
+  useEffect(() => {
+    function onScroll() {
+      const doc = document.documentElement;
+      const maxScroll = doc.scrollHeight - doc.clientHeight;
+      const progress = maxScroll > 0 ? Math.min(1, Math.max(0, window.scrollY / maxScroll)) : 0;
+      setScrollProgress(progress);
+    }
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
   useEffect(() => {
     const apiKey = import.meta.env.VITE_YOUTUBE_API_KEY;
@@ -141,19 +198,49 @@ export default function App() {
             </a>
           </div>
         </div>
+        {/* Scroll-driven color-shifting progress hairline */}
+        <div className="h-[2px] w-full bg-transparent overflow-hidden">
+          <div
+            className="h-full transition-[width,background-color] duration-150 ease-out"
+            style={{
+              width: `${scrollProgress * 100}%`,
+              backgroundColor:
+                scrollProgress < 0.25
+                  ? '#10b981'
+                  : scrollProgress < 0.5
+                    ? '#38bdf8'
+                    : scrollProgress < 0.75
+                      ? '#f59e0b'
+                      : '#f43f5e',
+            }}
+          />
+        </div>
       </header>
 
       <main className="flex-1 w-full">
         {/* Hero Band - Full Width Architectural Split */}
         <section className="w-full border-b border-white/[0.08]">
           <div className="grid w-full grid-cols-1 lg:grid-cols-12">
-            <div className="lg:col-span-8 px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
+            <div
+              className="lg:col-span-8 px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24 transition-opacity duration-300"
+              style={{ opacity: Math.max(0.25, 1 - scrollProgress * 1.4) }}
+            >
               <h1 className="text-4xl font-semibold tracking-[-0.03em] text-zinc-50 sm:text-6xl lg:text-7xl">
                 Nitro
               </h1>
-              <p className="mt-4 text-lg text-zinc-300 sm:text-xl">
-                Android App &amp; Game Developer. Technical Support Executive. Goa, India.
-              </p>
+              <div className="mt-4 flex flex-wrap items-baseline gap-x-2 text-lg text-zinc-300 sm:text-xl">
+                <span>Building</span>
+                <span className="inline-block overflow-hidden align-bottom h-[1.45em]">
+                  <span
+                    key={KINETIC_ROLES[roleIndex].label}
+                    className="kinetic-word font-medium"
+                    style={{ color: KINETIC_ROLES[roleIndex].color }}
+                  >
+                    {KINETIC_ROLES[roleIndex].label}
+                  </span>
+                </span>
+                <span className="text-zinc-500">· Goa, India</span>
+              </div>
               <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400">
                 I build and ship Android applications on Google Play under Nitro Gaming, work as a
                 Technical Support Executive at Cranberry Analytics Pvt. Ltd., and spend my time
@@ -213,10 +300,14 @@ export default function App() {
         </section>
 
         {/* Live Play Store Apps - Edge-to-Edge Hairline Grid */}
-        <section id="apps" className="w-full border-b border-white/[0.08]">
+        <section id="apps" ref={appsRef} className="w-full border-b border-white/[0.08]">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-white/[0.08] px-5 py-6 sm:px-8 lg:px-12">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
+              <h2
+                data-visible={appsVisible}
+                style={{ '--active-color': '#34d399' }}
+                className="heading-shift text-xl font-semibold tracking-tight sm:text-2xl"
+              >
                 Google Play Releases
               </h2>
               <p className="mt-1 text-sm text-zinc-400">
@@ -239,10 +330,12 @@ export default function App() {
           </div>
 
           <div className="grid w-full grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-px bg-white/[0.08]">
-            {liveApps.map((app) => (
+            {liveApps.map((app, index) => (
               <article
                 key={app.appId}
-                className="flex flex-col justify-between bg-[#09090b] p-5 sm:p-7 hover:bg-[#101013] transition-colors"
+                data-visible={appsVisible}
+                style={{ '--reveal-delay': `${index * 90}ms` }}
+                className="scroll-reveal flex flex-col justify-between bg-[#09090b] p-5 sm:p-7 hover:bg-[#101013] transition-colors"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -289,10 +382,16 @@ export default function App() {
             {/* YouTube Achievement Spotlight */}
             <div
               id="creator"
-              className="lg:col-span-5 px-5 py-12 sm:px-8 sm:py-14 lg:px-12 flex flex-col justify-between"
+              ref={ytRef}
+              data-visible={ytVisible}
+              className="scroll-reveal lg:col-span-5 px-5 py-12 sm:px-8 sm:py-14 lg:px-12 flex flex-col justify-between"
             >
               <div>
-                <h2 className="text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
+                <h2
+                  data-visible={ytVisible}
+                  style={{ '--active-color': '#f87171' }}
+                  className="heading-shift text-xl font-semibold tracking-tight sm:text-2xl"
+                >
                   YouTube Milestone
                 </h2>
                 <p className="mt-1 text-sm text-zinc-400">
@@ -335,9 +434,16 @@ export default function App() {
             {/* About, Experience, Education & Technical Stack */}
             <div
               id="about"
-              className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/[0.08] px-5 py-12 sm:px-8 sm:py-14 lg:px-12"
+              ref={aboutRef}
+              data-visible={aboutVisible}
+              style={{ '--reveal-delay': '100ms' }}
+              className="scroll-reveal lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/[0.08] px-5 py-12 sm:px-8 sm:py-14 lg:px-12"
             >
-              <h2 className="text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
+              <h2
+                data-visible={aboutVisible}
+                style={{ '--active-color': '#38bdf8' }}
+                className="heading-shift text-xl font-semibold tracking-tight sm:text-2xl"
+              >
                 About &amp; Experience
               </h2>
               <p className="mt-2 text-sm leading-relaxed text-zinc-400">
@@ -399,10 +505,13 @@ export default function App() {
 
         {/* Embedded YouTube Videos (PC Optimization + Latest Upload) */}
         {(ytStats?.featuredVideo?.videoId || ytStats?.latestVideo?.videoId) && (
-          <section className="w-full border-b border-white/[0.08]">
+          <section ref={videosRef} className="w-full border-b border-white/[0.08]">
             <div className="grid w-full grid-cols-1 lg:grid-cols-2 gap-px bg-white/[0.08]">
               {ytStats?.featuredVideo?.videoId && (
-                <div className="bg-[#09090b] p-5 sm:p-8 lg:px-12">
+                <div
+                  data-visible={videosVisible}
+                  className="scroll-reveal bg-[#09090b] p-5 sm:p-8 lg:px-12"
+                >
                   <div className="flex items-center justify-between gap-4 mb-4">
                     <div>
                       <div className="text-xs text-zinc-500">PC Optimization Video</div>
@@ -434,7 +543,11 @@ export default function App() {
               )}
 
               {ytStats?.latestVideo?.videoId && (
-                <div className="bg-[#09090b] p-5 sm:p-8 lg:px-12">
+                <div
+                  data-visible={videosVisible}
+                  style={{ '--reveal-delay': '120ms' }}
+                  className="scroll-reveal bg-[#09090b] p-5 sm:p-8 lg:px-12"
+                >
                   <div className="flex items-center justify-between gap-4 mb-4">
                     <div className="min-w-0">
                       <div className="text-xs text-zinc-500">Latest Upload</div>
@@ -469,10 +582,19 @@ export default function App() {
         )}
 
         {/* Contact Band */}
-        <section id="contact" className="w-full border-b border-white/[0.08]">
+        <section
+          id="contact"
+          ref={contactRef}
+          data-visible={contactVisible}
+          className="scroll-reveal w-full border-b border-white/[0.08]"
+        >
           <div className="flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between px-5 py-12 sm:px-8 lg:px-12">
             <div>
-              <h2 className="text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
+              <h2
+                data-visible={contactVisible}
+                style={{ '--active-color': '#f59e0b' }}
+                className="heading-shift text-xl font-semibold tracking-tight sm:text-2xl"
+              >
                 Contact
               </h2>
               <p className="mt-1 text-sm text-zinc-400">
