@@ -102,7 +102,7 @@ export default function App() {
             href="#"
             className="text-sm font-semibold tracking-tight text-zinc-100 hover:text-white transition-colors"
           >
-            Saiesh Devidas
+            Nitro
           </a>
 
           <nav className="hidden md:flex items-center gap-8 text-sm text-zinc-400">
@@ -112,8 +112,8 @@ export default function App() {
             <a href="#creator" className="hover:text-zinc-100 transition-colors">
               YouTube
             </a>
-            <a href="#experience" className="hover:text-zinc-100 transition-colors">
-              Experience
+            <a href="#about" className="hover:text-zinc-100 transition-colors">
+              About
             </a>
             <a href="#contact" className="hover:text-zinc-100 transition-colors">
               Contact
@@ -149,7 +149,7 @@ export default function App() {
           <div className="grid w-full grid-cols-1 lg:grid-cols-12">
             <div className="lg:col-span-8 px-5 py-14 sm:px-8 sm:py-20 lg:px-12 lg:py-24">
               <h1 className="text-4xl font-semibold tracking-[-0.03em] text-zinc-50 sm:text-6xl lg:text-7xl">
-                Saiesh Devidas
+                Nitro
               </h1>
               <p className="mt-4 text-lg text-zinc-300 sm:text-xl">
                 Android App &amp; Game Developer. Technical Support Executive. Goa, India.
@@ -332,14 +332,18 @@ export default function App() {
               </div>
             </div>
 
-            {/* Experience, Education & Technical Stack */}
+            {/* About, Experience, Education & Technical Stack */}
             <div
-              id="experience"
+              id="about"
               className="lg:col-span-7 border-t lg:border-t-0 lg:border-l border-white/[0.08] px-5 py-12 sm:px-8 sm:py-14 lg:px-12"
             >
               <h2 className="text-xl font-semibold tracking-tight text-zinc-50 sm:text-2xl">
-                Experience &amp; Education
+                About &amp; Experience
               </h2>
+              <p className="mt-2 text-sm leading-relaxed text-zinc-400">
+                Saiesh Devidas, based in Goa, India. Developer behind Nitro Gaming on Google Play
+                and the Nitro YouTube channel.
+              </p>
 
               <div className="mt-6 divide-y divide-white/[0.08] border-t border-b border-white/[0.08]">
                 <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1 py-4">
@@ -446,7 +450,7 @@ export default function App() {
       </main>
 
       <footer className="w-full px-5 py-6 sm:px-8 lg:px-12 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-zinc-500">
-        <span>© {new Date().getFullYear()} Saiesh Devidas</span>
+        <span>© {new Date().getFullYear()} Nitro</span>
         <span>Hosted on GitHub Pages, updated daily via GitHub Actions</span>
       </footer>
     </div>
