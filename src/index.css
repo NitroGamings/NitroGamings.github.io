@@ -4,10 +4,10 @@
   /* Surface & Depth Tokens */
   --bg-canvas: #09090b;
   --glass-surface: rgba(255, 255, 255, 0.04);
-  --glass-surface-hover: rgba(255, 255, 255, 0.065);
-  --glass-nav: rgba(9, 9, 11, 0.72);
+  --glass-surface-hover: rgba(255, 255, 255, 0.07);
+  --glass-nav: rgba(9, 9, 11, 0.76);
   --glass-border: rgba(255, 255, 255, 0.1);
-  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.15);
+  --glass-highlight: inset 0 1px 0 rgba(255, 255, 255, 0.16);
 
   /* Ambient Accent Tokens (1 primary + 1 secondary) */
   --accent-primary: #10b981;
@@ -44,6 +44,14 @@
   }
 }
 
+/* Subtle Architectural Dot Grid (masked at edges) */
+.bg-dot-matrix {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.09) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: radial-gradient(ellipse 75% 60% at 50% 20%, #000 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 60% at 50% 20%, #000 40%, transparent 100%);
+}
+
 /* Strict 4-Size Type Scale Classes */
 .type-display {
   font-size: var(--size-display);
@@ -74,17 +82,33 @@
 
 /* Layered Glass Surface */
 .glass-panel {
-  background-color: var(--glass-surface);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.055) 0%,
+    rgba(255, 255, 255, 0.028) 100%
+  );
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
   border: 1px solid var(--glass-border);
   box-shadow: var(--glass-highlight);
-  transition: background-color 0.2s ease, border-color 0.2s ease;
+  transition:
+    background 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-panel-interactive:hover {
-  background-color: var(--glass-surface-hover);
-  border-color: rgba(255, 255, 255, 0.16);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(255, 255, 255, 0.04) 100%
+  );
+  border-color: rgba(255, 255, 255, 0.18);
+  transform: translateY(-2px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.22),
+    0 16px 32px -16px rgba(0, 0, 0, 0.6);
 }
 
 .glass-nav {
@@ -111,7 +135,7 @@
 
 /* Scroll-Triggered Color-Shifting Heading */
 .heading-shift {
-  color: rgba(250, 250, 250, 0.52);
+  color: rgba(250, 250, 250, 0.5);
   transition: color 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -155,6 +179,9 @@
   }
   .kinetic-word {
     animation: none !important;
+  }
+  .glass-panel-interactive:hover {
+    transform: none !important;
   }
   *,
   *::before,

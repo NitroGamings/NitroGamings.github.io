@@ -150,14 +150,17 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-clip bg-[#09090b] text-zinc-50 flex flex-col">
+      {/* Subtle Architectural Dot Matrix */}
+      <div className="pointer-events-none fixed inset-0 -z-20 bg-dot-matrix" aria-hidden="true" />
+
       {/* Ambient Light Layer (1 Primary Emerald + 1 Secondary Sky, low opacity, pointer-events-none) */}
       <div className="pointer-events-none fixed inset-0 -z-10 overflow-hidden" aria-hidden="true">
         <div
-          className="absolute -top-40 left-1/2 -translate-x-1/2 h-[480px] w-[640px] rounded-full opacity-[0.14] blur-[110px]"
+          className="absolute -top-40 left-1/2 -translate-x-1/2 h-[520px] w-[720px] rounded-full opacity-[0.15] blur-[110px]"
           style={{ background: 'radial-gradient(circle, #10b981 0%, transparent 70%)' }}
         />
         <div
-          className="absolute top-[42%] -right-40 h-[420px] w-[420px] rounded-full opacity-[0.11] blur-[110px]"
+          className="absolute top-[42%] -right-40 h-[440px] w-[440px] rounded-full opacity-[0.12] blur-[110px]"
           style={{ background: 'radial-gradient(circle, #38bdf8 0%, transparent 70%)' }}
         />
       </div>
@@ -281,7 +284,13 @@ export default function App() {
 
             <div className="lg:col-span-4">
               <div className="glass-panel rounded-2xl p-6 space-y-4">
-                <div className="type-caption text-zinc-400">Active Channels</div>
+                <div className="flex items-center justify-between">
+                  <span className="type-caption text-zinc-400">Overview</span>
+                  <span className="inline-flex items-center gap-1 type-caption text-emerald-400">
+                    <span className="h-2 w-2 rounded-full bg-emerald-400" />
+                    Online
+                  </span>
+                </div>
                 <div className="flex items-center justify-between border-b border-white/10 pb-4">
                   <span className="type-body font-medium text-zinc-100">Google Play</span>
                   <span className="type-caption text-emerald-400">{liveApps.length} Live Apps</span>
@@ -291,7 +300,7 @@ export default function App() {
                   <span className="type-caption text-sky-400">{displaySubscribers} Subs</span>
                 </div>
                 <div className="flex items-center justify-between">
-                  <span className="type-body font-medium text-zinc-100">Sync Schedule</span>
+                  <span className="type-body font-medium text-zinc-100">Data Sync</span>
                   <span className="type-caption text-zinc-400">Daily Automated</span>
                 </div>
               </div>
@@ -339,7 +348,7 @@ export default function App() {
                 key={app.appId}
                 data-visible={appsVisible}
                 style={{ '--reveal-delay': `${index * 80}ms` }}
-                className="scroll-reveal glass-panel glass-panel-interactive lg:col-span-6 rounded-2xl p-6 flex flex-col justify-between gap-6"
+                className="group scroll-reveal glass-panel glass-panel-interactive lg:col-span-6 rounded-2xl p-6 flex flex-col justify-between gap-6"
               >
                 <div>
                   <div className="flex items-start justify-between gap-4">
@@ -347,15 +356,17 @@ export default function App() {
                       src={app.icon}
                       alt={`${app.title} icon`}
                       loading="lazy"
-                      className="h-14 w-14 shrink-0 rounded-xl border border-white/10 bg-zinc-950 object-cover"
+                      className="h-14 w-14 shrink-0 rounded-xl ring-1 ring-white/15 bg-zinc-950 object-cover"
                     />
-                    <span className="inline-flex items-center gap-1 type-caption text-emerald-400">
+                    <span className="inline-flex items-center gap-1 rounded-full border border-emerald-500/25 bg-emerald-500/10 px-2 py-1 type-caption text-emerald-400">
                       <span className="h-2 w-2 rounded-full bg-emerald-400" />
                       {app.status || 'Live on Google Play'}
                     </span>
                   </div>
 
-                  <h3 className="mt-6 type-heading text-zinc-50">{app.title}</h3>
+                  <h3 className="mt-6 type-heading text-zinc-50 group-hover:text-emerald-400 transition-colors">
+                    {app.title}
+                  </h3>
                   <p className="mt-1 type-caption font-mono text-zinc-400 truncate">{app.appId}</p>
                   <p className="mt-4 type-body text-zinc-400">{app.summary}</p>
                 </div>
@@ -372,7 +383,7 @@ export default function App() {
                     className="inline-flex items-center gap-1 type-caption text-zinc-100 hover:text-emerald-400 transition-colors"
                   >
                     Play Store
-                    <ArrowUpRight className="h-4 w-4" />
+                    <ArrowUpRight className="h-4 w-4 transition-transform group-hover:translate-x-[2px] group-hover:-translate-y-[2px]" />
                   </a>
                 </div>
               </article>
@@ -455,18 +466,20 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="divide-y divide-white/10 border-t border-b border-white/10">
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 py-4">
+              <div className="relative pl-6 border-l border-white/10 space-y-6">
+                <div className="relative flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+                  <span className="absolute -left-[29px] top-2 h-2 w-2 rounded-full bg-emerald-400 ring-4 ring-[#09090b]" />
                   <div>
                     <div className="type-body font-medium text-zinc-100">
                       Technical Support Executive
                     </div>
                     <div className="type-caption text-zinc-400">Cranberry Analytics Pvt. Ltd.</div>
                   </div>
-                  <span className="type-caption font-mono text-zinc-400">Oct 2023 – Present</span>
+                  <span className="type-caption font-mono text-emerald-400">Oct 2023 – Present</span>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2 py-4">
+                <div className="relative flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-2">
+                  <span className="absolute -left-[29px] top-2 h-2 w-2 rounded-full bg-sky-400 ring-4 ring-[#09090b]" />
                   <div>
                     <div className="type-body font-medium text-zinc-100">
                       Bachelor of Computer Applications (BCA)
