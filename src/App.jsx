@@ -172,71 +172,66 @@ export default function App() {
         />
       </div>
 
-      {/* Floating Glass Pill Navbar */}
-      <div className="sticky top-0 z-40 w-full px-4 pt-4 md:px-6">
-        <header className="glass-floating-nav mx-auto w-full max-w-[1280px] rounded-2xl overflow-hidden">
-          <div className="flex items-center justify-between px-4 py-3 md:px-6">
+      {/* Minimal Sticky Header */}
+      <header className="sticky top-0 z-40 w-full border-b border-white/[0.06] bg-[#070709]/80 backdrop-blur-xl">
+        <div className="mx-auto w-full max-w-[1280px] flex items-center justify-between px-4 py-3.5 md:px-6">
+          <a
+            href="#"
+            className="flex items-center gap-2 type-body font-semibold text-zinc-50 hover:text-emerald-400 transition-colors"
+          >
+            <span className="type-heading tracking-tight">Nitro</span>
+          </a>
+
+          <nav className="hidden md:flex items-center gap-6 type-caption text-zinc-400">
+            {[
+              { href: '#apps', label: 'Apps' },
+              { href: '#creator', label: 'YouTube' },
+              { href: '#about', label: 'About' },
+              { href: '#videos', label: 'Videos' },
+              { href: '#contact', label: 'Contact' },
+            ].map((link) => (
+              <a
+                key={link.href}
+                href={link.href}
+                className="hover:text-zinc-100 transition-colors"
+              >
+                {link.label}
+              </a>
+            ))}
+          </nav>
+
+          <div className="flex items-center gap-2">
             <a
-              href="#"
-              className="flex items-center gap-2 type-body font-semibold text-zinc-50 hover:text-emerald-400 transition-colors"
+              href="https://github.com/NitroGamings"
+              target="_blank"
+              rel="noreferrer"
+              aria-label="GitHub Organization"
+              className="rounded-lg p-2 text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-50 transition-colors"
             >
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono type-caption">
-                N
-              </span>
-              <span>Nitro</span>
+              <Github className="h-4 w-4" />
             </a>
-
-            <nav className="hidden md:flex items-center gap-2 type-caption text-zinc-400">
-              {[
-                { href: '#apps', label: 'Apps' },
-                { href: '#creator', label: 'YouTube' },
-                { href: '#about', label: 'About' },
-                { href: '#videos', label: 'Videos' },
-                { href: '#contact', label: 'Contact' },
-              ].map((link) => (
-                <a
-                  key={link.href}
-                  href={link.href}
-                  className="rounded-lg px-4 py-2 hover:bg-white/[0.06] hover:text-zinc-50 transition-colors"
-                >
-                  {link.label}
-                </a>
-              ))}
-            </nav>
-
-            <div className="flex items-center gap-2">
-              <a
-                href="https://github.com/NitroGamings"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="GitHub Organization"
-                className="rounded-xl p-2 text-zinc-400 hover:bg-white/[0.06] hover:text-zinc-50 transition-colors"
-              >
-                <Github className="h-4 w-4" />
-              </a>
-              <a
-                href={devUrl}
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Google Play Developer Page"
-                className="rounded-xl p-2 text-zinc-400 hover:bg-emerald-500/10 hover:text-emerald-400 transition-colors"
-              >
-                <Smartphone className="h-4 w-4" />
-              </a>
-            </div>
+            <a
+              href={devUrl}
+              target="_blank"
+              rel="noreferrer"
+              aria-label="Google Play Developer Page"
+              className="rounded-lg p-2 text-zinc-400 hover:bg-emerald-500/10 hover:text-emerald-400 transition-colors"
+            >
+              <Smartphone className="h-4 w-4" />
+            </a>
           </div>
+        </div>
 
-          <div className="h-[2px] w-full bg-white/[0.04]">
-            <div
-              className="h-full transition-[width,background-color] duration-150 ease-out"
-              style={{
-                width: `${scrollProgress * 100}%`,
-                backgroundColor: scrollProgress < 0.5 ? '#10b981' : '#38bdf8',
-              }}
-            />
-          </div>
-        </header>
-      </div>
+        <div className="h-[2px] w-full bg-white/[0.04]">
+          <div
+            className="h-full transition-[width,background-color] duration-150 ease-out"
+            style={{
+              width: `${scrollProgress * 100}%`,
+              backgroundColor: scrollProgress < 0.5 ? '#10b981' : '#38bdf8',
+            }}
+          />
+        </div>
+      </header>
 
       <main className="flex-1 w-full">
         {/* Hero Section */}
